@@ -1,14 +1,14 @@
-# RowJo
+# RowJO
 
-The RowJO project simplifies making ad hoc SQL queries from Java code.
+The RowJO project simplifies making ad hoc SQL queries from  code.
 
-Other approaches (e.g. Hibernate) address the problem of mapping tables to Java classes.
+Other approaches (e.g. Hibernate) address the problem of mapping tables to  classes.
 But as individual web pages require specific data often best retrieved by joining tables in novel ways,
 a code-efficient means of retrieve rows from such queries and encapsulating that row data into a data object can be desirable.
 
-## RowJo vs POJO
+## RowJO vs POJO
 
-A RowJO object is a POJO (plain old Java object) whose fields correspond to columns returned by a SQL query.
+A RowJO object is a POJO (plain old  object) whose fields correspond to columns returned by a SQL query.
 The SQL query can be specified using an @Select annotation on the RowJO Class.  
 
 If no query is specified, 
