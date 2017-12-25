@@ -5,7 +5,7 @@ The RowJO project simplifies making ad hoc SQL queries from Java code.
 Other approaches (e.g. Hibernate) address the problem of mapping tables to Java classes.
 But individual web pages often require specific data best retrieved by joining tables in novel ways.
 The RowJO approach is 
-a code-efficient means of retrieving rows from such queries and encapsulating that row data into a data object.
+a code-efficient means of retrieving rows from such queries and encapsulating that row data in a data object.
 
 ## RowJO vs POJO
 
