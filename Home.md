@@ -17,6 +17,6 @@ one is auto-generated (e.g. SELECT FIRST_NAME FROM PERSON) by converting each Ro
 
 RowJO classes whose specified or generated SQL query returns all columns from a single table can be used not only to read rows from the table, but also to insert, update and delete rows.  A RowJO field named id (or having the @Pk annotation) corresponds to the primary key of the table.  These functions, bulk inserts and getById are implemented by the Row superclass.
 
-A RowJO whose SQL query performs joins or aggregation, or returns only a subset of a table's columns, is for reading data only.
+A RowJO is for reading data only if its SQL query performs computation, joins or aggregation, or returns only a subset of a table's columns.
 
 To map a column to a different name, use the AS syntax in the SQL query.
