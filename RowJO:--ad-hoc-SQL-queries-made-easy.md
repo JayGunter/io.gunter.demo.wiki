@@ -1,6 +1,6 @@
 # RowJO
 
-The RowJO project simplifies making ad hoc SQL queries from Java code.  Individual web pages often need to perform specific queries on a database.  For ease of implementation and developer testing, such queries are often embedded in, for example, a JSP.  Because such queries are one-offs, clumsy and tedious techniques tend to prevail:  column values are often stored in local variables, so passing the data means methods with long parameter lists and logging becomes an ugly game.  
+The RowJO project simplifies making ad hoc SQL queries from Java code.  Individual web pages and business logic modules often need to perform specific queries on a database.  For ease of implementation and developer testing, such queries are often embedded in, for example, a JSP.  Because such queries are one-offs, clumsy and tedious techniques tend to prevail:  column values are stored in local variables, passing the data means methods with long parameter lists, and logging becomes an ugly game.  
 
 RowJO can also provide the basic create, read, update and delete operations for a table.
 
@@ -14,7 +14,7 @@ The aim is to minimize boilerplate.
 
 ## RowJO vs POJO
 
-A RowJO object is a POJO (plain old Java object) whose fields correspond to columns returned by a SQL query.
+A RowJO is a POJO (plain old Java object) whose fields correspond to columns returned by a SQL query.
 The SQL query can be specified with an @Select annotation on the RowJO class.
 
 When no SQL query is specified, 
@@ -25,3 +25,21 @@ RowJO classes whose specified or auto-generated SQL query returns all columns fr
 A RowJO is for read-only access if its SQL query performs computation, joins or aggregation, or returns only a subset of a table's columns.
 
 To map a column to a different name, use the AS syntax in the SQL query.
+
+## Examples:
+
+### An ad hoc query
+
+`@Select(query = "select first_name as fname, count(*) as tally from employee where id > ? group by fname")`
+`public class EmpFnameCounts extends Row<EmpFnameCounts> {`
+	`public String fname;`
+	`public Integer count;`
+	`public void action() {`
+		`out.println("row#" + rowNum + ": fname=" + fname + ", count: " + count);`
+	`}`
+`}`
+
+`SQL.query(EmpFnameCounts.class, getConn()).whereValues(100).run();`
+
+
+### CRUD operations
