@@ -30,9 +30,10 @@ To map a column to a different name, use the AS syntax in the SQL query.
 
 ### An ad hoc query
 
-`@Select(query = "select first_name as fname, count(*) as tally from employee where id > ? group by fname")
-public class EmpFnameCounts extends Row<EmpFnameCounts> {`
-	`public String fname;`
+`@Select(query = "select first_name as fname, count(*) as tally from employee where id > ? group by fname")`
+`public class EmpFnameCounts extends Row<EmpFnameCounts> {
+
+public String fname;`
 	`public Integer count;`
 	`public void action() {`
 		`out.println("row#" + rowNum + ": fname=" + fname + ", count: " + count);`
