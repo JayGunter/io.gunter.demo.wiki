@@ -26,7 +26,7 @@ A RowJO is for read-only access if its SQL query performs computation, joins or 
 
 To map a column to a different name, use the AS syntax in the SQL query.
 
-## Examples:
+## Examples
 
 ### An ad hoc query
 
