@@ -30,17 +30,30 @@ To map a column to a different name, use the AS syntax in the SQL query.
 
 ### An ad hoc query
 
-`@Select(query = "select first_name as fname, count(*) as tally from employee where id > ? group by fname")`
-`public class EmpFnameCounts extends Row<EmpFnameCounts> {
+```java
+@Select(query = "select first_name, count(*) as tally from employee where id > ? group by fname")
+public class EmpFnameCounts extends Row<EmpFnameCounts> {
+	public String firstName;
+	public Integer count;
+	public void action() {  // optional: for use with the SQL.run() method.
+		System.out.println("row#" + rowNum + ": firstName=" + firstName + ", count: " + count);
+	}
+}
 
-public String fname;`
-	`public Integer count;`
-	`public void action() {`
-		`out.println("row#" + rowNum + ": fname=" + fname + ", count: " + count);`
-	`}`
-`}`
+// Run the query and for each row call the EmpFnameCounts action.
+SQL.query(EmpFnameCounts.class, getConn()).whereValues(100).run();
 
-`SQL.query(EmpFnameCounts.class, getConn()).whereValues(100).run();`
+// Run the query and pass each row to a lambda.
+String s = "";
+SQL.query(EmpFnameCounts.class, getConn()).whereValues(100).forEach((EmpFnameCounts r) -> s += " " + r.count);
 
+// Run the query and process each row in an imperative style.
+EmpFnameCounts row = null;
+SQL<EmpFnameCounts> sql = SQL.query(EmpFnameCounts.class, getConn()).whereValues(100);
+while (null != (row = sql.query())) {
+	System.out.println("firstName = " + row.firstName);
+}
+
+```
 
 ### CRUD operations
