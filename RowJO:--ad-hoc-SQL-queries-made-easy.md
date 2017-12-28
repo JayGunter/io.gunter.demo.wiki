@@ -32,7 +32,7 @@ To map a column to a different name, use the AS syntax in the SQL query.
 
 ```java
 @Select(query = "select first_name, count(*) as tally from employee where id > ? group by fname")
-public class EmpFnameCounts extends Row<EmpFnameCounts> {
+public class EmpFnameCount extends Row<EmpFnameCount> {
 	public String firstName;
 	public Integer count;
 	public void action() {  // optional: for use with the SQL.run() method.
@@ -40,16 +40,16 @@ public class EmpFnameCounts extends Row<EmpFnameCounts> {
 	}
 }
 
-// Run the query and for each row call the EmpFnameCounts action.
-SQL.query(EmpFnameCounts.class, getConn()).whereValues(100).run();
+// Run the query and for each row call the EmpFnameCount action.
+SQL.query(EmpFnameCount.class, getConn()).whereValues(100).run();
 
 // Run the query and pass each row to a lambda.
 String s = "";
-SQL.query(EmpFnameCounts.class, getConn()).whereValues(100).forEach((EmpFnameCounts r) -> s += " " + r.count);
+SQL.query(EmpFnameCount.class, getConn()).whereValues(100).forEach((EmpFnameCount r) -> s += " " + r.count);
 
 // Run the query and process each row in an imperative style.
-EmpFnameCounts row = null;
-SQL<EmpFnameCounts> sql = SQL.query(EmpFnameCounts.class, getConn()).whereValues(100);
+EmpFnameCount row = null;
+SQL<EmpFnameCount> sql = SQL.query(EmpFnameCount.class, getConn()).whereValues(100);
 while (null != (row = sql.query())) {
 	System.out.println("firstName = " + row.firstName);
 }
