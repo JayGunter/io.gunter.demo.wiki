@@ -74,9 +74,10 @@ empRow.firstName = "Robert";
 empRow.lastName = "Smith";
 empRow.save(getConn());
 
-// Read 
+// Read by primary key
 empRow = EmployeeRow.getById(EmployeeRow.class, 1234, getConn());
-List<EmployeeRow> emps = Row.query(getConn(), EmployeeRow.class, "where first_name = ?", "Robert");
+// Read by where-clause
+List<EmployeeRow> emps = Row.query(getConn(), EmployeeRow.class, "first_name = ?", "Robert");
 
 // Update
 empRow.firstName = "Bob";
