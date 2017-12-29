@@ -57,3 +57,30 @@ while (null != (row = sql.query())) {
 ```
 
 ### CRUD operations
+
+```java
+public class EmployeeRow extends Row<EmployeeRow> {
+	public Integer id;
+	public String firstName;
+	public String lastName;
+	public Integer mgrId;
+	@SQL.Version
+	public Integer version;
+}
+
+// Create
+EmployeeRow empRow = new EmployeeRow();
+empRow.firstName = "Robert";
+empRow.lastName = "Smith";
+empRow.save(getConn());
+
+// Read 
+empRow = EmployeeRow.getById(EmployeeRow.class, 1234, getConn());
+List<EmployeeRow> emps = Row.query(getConn(), EmployeeRow.class, "where first_name = ?", "Robert");
+
+// Update
+empRow.firstName = "Bob";
+empRow.save(getConn());
+
+// Delete
+empRow.delete(getConn());
