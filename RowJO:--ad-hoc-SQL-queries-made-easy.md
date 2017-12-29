@@ -20,7 +20,7 @@ The SQL query can be specified with an @Select annotation on the RowJO class.
 When no SQL query is specified, 
 one is auto-generated (e.g. SELECT FIRST_NAME FROM PERSON) by converting each RowJO field name (e.g. firstName) from camel-case to underscored, and similarly converting the RowJO class name (e.g. PersonRow) to the database table name.     
 
-RowJO classes whose specified or auto-generated SQL query returns all columns from a single table can be used not only to read rows from the table, but also to insert, update and delete rows.  A RowJO field named id (or having the @Pk annotation) corresponds to the primary key of the table.  These functions, bulk inserts and getById are implemented by the Row superclass.
+A RowJO class whose specified or auto-generated SQL query returns all columns from a single table can be used not only to read rows from the table, but also to insert, update and delete rows.  A RowJO field named id (or having the @Pk annotation) corresponds to the primary key of the table.  The Row superclass implements these CRUD operations along with bulk inserts, getById, and general single-table queries using a where-clause.
 
 A RowJO is for read-only access if its SQL query performs computation, joins or aggregation, or returns only a subset of a table's columns.
 
@@ -34,18 +34,17 @@ To map a column to a different name, use the AS syntax in the SQL query.
 @Select(query = "select first_name, count(*) as tally from employee where id > ? group by fname")
 public class EmpFnameCount extends Row<EmpFnameCount> {
 	public String firstName;
-	public Integer count;
+	public Integer tally;
 	public void action() {  // optional: for use with the SQL.run() method.
-		System.out.println("row#" + rowNum + ": firstName=" + firstName + ", count: " + count);
+		System.out.println("row#" + rowNum + ": firstName=" + firstName + ", tally: " + tally);
 	}
 }
 
-// Run the query and for each row call the EmpFnameCount action.
+// Run the query and for each row call EmpFnameCount::action.
 SQL.query(EmpFnameCount.class, getConn()).whereValues(100).run();
 
 // Run the query and pass each row to a lambda.
-String s = "";
-SQL.query(EmpFnameCount.class, getConn()).whereValues(100).forEach((EmpFnameCount r) -> s += " " + r.count);
+SQL.query(EmpFnameCount.class, getConn()).whereValues(100).forEach((EmpFnameCount r) -> str += " " + r.count);
 
 // Run the query and process each row in an imperative style.
 EmpFnameCount row = null;
