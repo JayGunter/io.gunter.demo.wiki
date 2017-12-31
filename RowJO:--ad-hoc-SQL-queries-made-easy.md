@@ -36,7 +36,8 @@ public class EmpFnameCount extends Row<EmpFnameCount> {
 	public String firstName;
 	public Integer tally;
 	public void action() {  // optional: for use with the SQL.run() method.
-		System.out.println("row#" + rowNum + ": firstName=" + firstName + ", tally: " + tally);
+                // Row implements toString for all subclasses for easy logging/debugging
+		System.out.println(this.toString()); 
 	}
 }
 
@@ -84,3 +85,4 @@ empRow.save(getConn());
 
 // Delete
 empRow.delete(getConn());
+
