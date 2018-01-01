@@ -91,7 +91,7 @@ SQL<EmployeeRow> sql = SQL.query(EmployeeRow.class, getConn());
 List<EmployeeRow> emps = new ArrayList<>();
 for (String name : new String[]{"Joe","Sue"}) {
 	EmployeeRow emp = new EmployeeRow();
-	e.firstName = name;
+	emp.firstName = name;
 	emps.add(emp);
 });
 sql.insert(emps);
