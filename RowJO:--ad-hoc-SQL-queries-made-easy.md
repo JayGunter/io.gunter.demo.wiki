@@ -60,7 +60,7 @@ while (null != (row = sql.query())) {
 
 ```java
 public class EmployeeRow extends Row<EmployeeRow> {
-	public Integer id;  // if not named 'id', use @PK annotation
+	public Integer id;  // if not named 'id', use @SQL.PK annotation
 	public String firstName;
 	public String lastName;
 	public Integer mgrId;
