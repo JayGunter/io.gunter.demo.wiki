@@ -79,7 +79,7 @@ empRow = EmployeeRow.getById(EmployeeRow.class, 1234, getConn());
 // Read by where-clause
 List<EmployeeRow> emps = Row.query(getConn(), EmployeeRow.class, "first_name = ?", "Robert");
 
-// Update (increments @Version Integer fields or updates @Version Date fields) 
+// Update (increments an @Version Integer field or updates an @Version Date field) 
 empRow.firstName = "Bob";
 empRow.save(getConn());
 
