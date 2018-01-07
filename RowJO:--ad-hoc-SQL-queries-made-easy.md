@@ -73,6 +73,9 @@ EmployeeRow empRow = new EmployeeRow();
 empRow.firstName = "Robert";
 empRow.lastName = "Smith";
 empRow.save(getConn());
+// or using init with varargs
+new EmployeeRow().init("Robert", "Smith").save(getConn());
+
 
 // Read by primary key
 empRow = EmployeeRow.getById(EmployeeRow.class, 1234, getConn());
