@@ -20,7 +20,7 @@ The SQL query can be specified with an @Select annotation on the RowJO class.
 When no SQL query is specified, 
 one is auto-generated (e.g. SELECT FIRST_NAME FROM PERSON) by converting each RowJO field name (e.g. firstName) from camel-case to underscored, and similarly converting the RowJO class name (e.g. PersonRow) to the database table name.     
 
-A RowJO class whose specified or auto-generated SQL query returns all columns from a single table can be used not only to read rows from the table, but also to insert, update and delete rows.  A RowJO field named id (or having the @Pk annotation) corresponds to the primary key of the table.  The Row superclass implements these CRUD operations along with bulk inserts, getById, and general single-table queries using a where-clause.
+A RowJO class whose specified or auto-generated SQL query returns all columns from a single table can be used not only to read rows from the table, but also to insert, update and delete rows.  A RowJO field named id (or having the @PK annotation) corresponds to the primary key of the table.  The Row superclass implements these CRUD operations along with bulk inserts, getById, and general single-table queries using a where-clause.
 
 A RowJO is for read-only access if its SQL query performs computation, joins or aggregation, or returns only a subset of a table's columns.
 
