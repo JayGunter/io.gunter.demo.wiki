@@ -103,7 +103,7 @@ Stream.of(emps).forEach(emp -> log.info(emp.toString()));
 
 ```
 
-### Future
+### Support for Spark
 
 RowJO currently handles SQL queries made through a JDBC connection.
 It will be expanded to support SQL queries made through Spark.
@@ -150,8 +150,8 @@ Dataset<Person> javaBeanDS = spark.createDataset(
 The RowJO equivalent will be:
 ```java
 public class PersonRow extends Row<PersonRow> {
-	public String name;
-	public Integer age;
+    public String name;
+    public Integer age;
 }
 
 new PersonRow().init("Andy", 32).save(spark);
