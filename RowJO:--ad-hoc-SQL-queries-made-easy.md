@@ -1,6 +1,13 @@
 # RowJO
 
-The RowJO project simplifies making ad hoc SQL queries from Java code.  Individual web pages and business logic modules often need to perform specific queries on a database.  Because such queries are one-offs, clumsy and tedious techniques tend to prevail:  column values are stored in local variables, passing the data means methods with long parameter lists, and logging becomes an ugly game.  The idea with RowJO is to increase developer velocity.
+The RowJO project simplifies making ad hoc SQL queries from Java code.  
+
+Individual web pages and business logic modules often need to perform a unique query on a database to retrieve the data to be displayed and operated upon.  
+
+As the number of queries goes up, developers look for shortcuts in making them.  Rather than creating a data class
+to hold the values in a row, local variables will be used to hold column values.  To pass these values, methods tend to have long parameter lists.  Logging becomes a game of assembling values into a readable message.
+
+RowJO is an effort to increase developer (and maintainer) velocity by making it easier to query a database and store resulting rows as objects (with `equals`, `hashCode` and `toString` built in).  Application code becomes smaller and more maintainable.  
 
 RowJO can also provide the basic create, read, update and delete operations for a table.
 
