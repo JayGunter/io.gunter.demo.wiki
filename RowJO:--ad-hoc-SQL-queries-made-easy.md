@@ -43,8 +43,8 @@ public class EmpFnameCount extends Row<EmpFnameCount> {
 	public String firstName;
 	public Integer tally;
 	public void action() {  // optional: for use with the SQL.run() method.
-                // Row implements toString for all subclasses for easy logging/debugging
 		System.out.println(this.toString()); 
+                // Row implements toString for all subclasses for easy logging/debugging
 	}
 }
 
@@ -82,7 +82,6 @@ empRow.lastName = "Smith";
 empRow.save(getConn());
 // or using init with varargs
 new EmployeeRow().init("Robert", "Smith").save(getConn());
-
 
 // Read by primary key
 empRow = EmployeeRow.getById(EmployeeRow.class, 1234, getConn());
