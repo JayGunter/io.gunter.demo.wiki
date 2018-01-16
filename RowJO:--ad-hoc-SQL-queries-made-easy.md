@@ -38,7 +38,7 @@ To map a column to a different name, use the AS syntax in the SQL query.
 ### An ad hoc query
 
 ```java
-@Select(query = "select first_name, count(*) as tally from employee where id > ? group by fname")
+@Select("select first_name, count(*) as tally from employee where id > ? group by fname")
 public class EmpFnameCount extends Row<EmpFnameCount> {
 	public String firstName;
 	public Integer tally;
