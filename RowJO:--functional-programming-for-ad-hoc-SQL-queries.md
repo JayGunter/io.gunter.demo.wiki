@@ -40,8 +40,6 @@ To map a column to a different name, use the AS syntax in the SQL query.
 A RowJO class relies on naming convention to map query column names to Java field names.
 
 An optional `action` method supports functional programming, expressing what is to be done with each row. 
-In the absence of an `action`, rows can be processed as a Java Stream, simplifying the older imperative programming style by handling iteration through the `ResultSet`.
-
 ```java
 @Select("select first_name, count(*) as tally from employee where id > ? group by fname")
 public class EmpFnameCount extends Row<EmpFnameCount> {
@@ -58,21 +56,23 @@ SQL.query(EmpFnameCount.class, getConn()).whereValues(100).run();
 
 // Run the query and pass each row to a lambda.
 SQL.query(EmpFnameCount.class, getConn()).whereValues(100).forEach((EmpFnameCount r) -> str += " " + r.count);
+```
+In the absence of an `action`, rows can be processed as a Java Stream, simplifying the older imperative programming style by handling iteration through the `ResultSet`.
 
+```java
 // Run the query and process each row in an imperative style.
 EmpFnameCount row = null;
 SQL<EmpFnameCount> sql = SQL.query(EmpFnameCount.class, getConn()).whereValues(100);
 while (null != (row = sql.query())) {
 	System.out.println("firstName = " + row.firstName);
 }
-
 ```
 
 ### CRUD operations
 
 CRUD operations (create, read, update, delete) on a single table takes further advantage of naming convention, requiring no SQL to be specified at all.  
 
-As mentioned above, `equals`, `hashCode` and `toString` are built in. 
+Every RowJO class provides the `equals`, `hashCode` and `toString` methods. 
 
 When updating a row, the hash code taken when the row was read is compared to that of the row's current state.  Thus, `save` can be invoked upon all rows without causing needless writes to the database.
 
