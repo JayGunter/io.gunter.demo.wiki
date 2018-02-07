@@ -7,7 +7,7 @@ Individual web pages and business logic modules often need to perform _unique_ q
 As the number of queries goes up, developers look for shortcuts in making them.  Rather than creating a data class
 to hold the values in a row, local variables will be used to hold column values.  Passing these values to supporting functions/methods results in methods with many parameters, reducing readability and maintainability.  Logging becomes a game of assembling values into a readable message.
 
-RowJO is an effort to increase developer (and maintainer) velocity by making it easier to query a database and store resulting rows as objects (with `equals`, `hashCode` and `toString` built in).  Application code becomes smaller and more maintainable.  
+RowJO is an effort to increase developer (and maintainer) velocity by making it easier to query a database and store resulting rows as objects, and process those rows in a functional programming style.  Application code becomes smaller and more maintainable.  
 
 RowJO can also provide the basic create, read, update and delete operations for a table.
 
