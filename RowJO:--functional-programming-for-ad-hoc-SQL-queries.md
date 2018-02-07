@@ -38,6 +38,7 @@ To map a column to a different name, use the AS syntax in the SQL query.
 ### An ad hoc query
 
 A RowJO class relies on naming convention to map query column names to Java field names.
+
 An optional `action` method supports functional programming, expressing what is to be done with each row. 
 In the absence of an `action`, rows can be processed as a Java Stream, simplifying the older imperative programming style by handling iteration through the `ResultSet`.
 
@@ -69,7 +70,11 @@ while (null != (row = sql.query())) {
 
 ### CRUD operations
 
-CRUD operations (create, read, update, delete) on a single table takes further advantage of naming convention, requiring no SQL to be specified at all.  When updating a row, the hashcode taken when the row is loaded is compared to that of the row's current state to prevent needless writes to the database.  Thus, `save` can be invoked upon all rows to capture any changes.
+CRUD operations (create, read, update, delete) on a single table takes further advantage of naming convention, requiring no SQL to be specified at all.  
+
+As mentioned above, `equals`, `hashCode` and `toString` are built in. 
+
+When updating a row, the hash code taken when the row was read is compared to that of the row's current state.  Thus, `save` can be invoked upon all rows without causing needless writes to the database.
 
 ```java
 public class EmployeeRow extends Row<EmployeeRow> {
