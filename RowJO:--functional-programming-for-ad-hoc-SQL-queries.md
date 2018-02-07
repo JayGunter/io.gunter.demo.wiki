@@ -105,7 +105,7 @@ empRow = EmployeeRow.getById(EmployeeRow.class, 1234, getConn());
 // Read by where-clause
 List<EmployeeRow> emps = Row.query(getConn(), EmployeeRow.class, "first_name = ?", "Robert");
 ```
-An update will only write to the database if the hash code determined when the row is created/read differs from its current state.
+An update will only write to the database if the hash code determined when the row was created/read/last-written differs from its current state.
 ```java
 // Update (increments an @Version Integer field or updates an @Version Date field) 
 empRow.firstName = "Bob";
