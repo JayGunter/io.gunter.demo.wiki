@@ -13,7 +13,8 @@ RowJO can also provide the basic create, read, update and delete operations for 
 
 ## RowJO vs Hibernate
 
-RowJO provides the commonly used subset of Hibernate operations.  
+RowJOs provide the commonly used subset of Hibernate operations, and designed for ad hoc queries.  RowJOs are not meant to model object relationships.
+
 Hibernate uses annotations to map table columns to class fields.  RowJO assumes field names follow a conventional mapping to column names (e.g. FIRST_NAME -> firstName).  
 
 No XML configuration is required with RowJO.
@@ -21,13 +22,18 @@ The aim is to minimize boilerplate.
 
 ## RowJO vs POJO
 
-A RowJO is a POJO (plain old Java object) whose fields correspond to columns returned by a SQL query.
-The SQL query can be specified with an @Select annotation on the RowJO class.
+Every RowJO class extends the `Row` base class, and so are not technically POJOs.
+Also, RowJOs typically do not implement a default constructor nor implement Serializable.  
+They are simple data structures with an optional `action` method.  The `action` can be used to alter field values based on business logic or submit the row for display on a web page or otherwise process the data.
+If getters/setters are desired for the fields, I recommend [Lombok](https://projectlombok.org/). 
+
+A RowJOs fields correspond to columns returned by a SQL query.
+The SQL query can be specified with an `@Select` annotation on the RowJO class.
 
 When no SQL query is specified, 
-one is auto-generated (e.g. SELECT FIRST_NAME FROM PERSON) by converting each RowJO field name (e.g. firstName) from camel-case to underscored, and similarly converting the RowJO class name (e.g. PersonRow) to the database table name.     
+one is auto-generated (e.g. `SELECT FIRST_NAME FROM PERSON`) by converting each RowJO field name (e.g. `firstName`) from camel-case to underscored, and similarly converting the RowJO class name (e.g. `PersonRow`) to the database table name.     
 
-A RowJO class whose specified or auto-generated SQL query returns all columns from a single table can be used not only to read rows from the table, but also to insert, update and delete rows.  A RowJO field named id (or having the @PK annotation) corresponds to the primary key of the table.  The Row superclass implements these CRUD operations along with bulk inserts, getById, and general single-table queries using a where-clause.
+A RowJO class whose specified or auto-generated SQL query returns all columns from a single table can be used not only to read rows from the table, but also to insert, update and delete rows.  A RowJO field named `id` (or having the `@PK` annotation) corresponds to the primary key of the table.  The Row superclass implements these CRUD operations along with bulk inserts, `getById`, and general single-table queries using a where-clause.
 
 A RowJO is for read-only access if its SQL query performs computation, joins or aggregation, or returns only a subset of a table's columns.
 
