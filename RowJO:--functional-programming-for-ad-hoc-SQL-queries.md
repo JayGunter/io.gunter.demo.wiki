@@ -47,7 +47,7 @@ A RowJO class relies on naming convention to map query column names to Java fiel
 
 An optional `action` method supports functional programming, expressing what is to be done with each row. 
 ```java
-@Select("select first_name, count(*) as tally from employee where id > ? group by fname")
+@Select("select first_name, count(*) as tally from employee where id > ? group by first_name")
 public class EmpFnameCount extends Row<EmpFnameCount> {
 	public String firstName;
 	public Integer tally;
