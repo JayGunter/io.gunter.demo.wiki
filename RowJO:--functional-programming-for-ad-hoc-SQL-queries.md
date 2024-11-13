@@ -73,9 +73,10 @@ In the absence of an `action`, the library simplifies the imperative programming
 ```java
 // Run the query and process each row in an imperative style.
 EmpFnameCount row = null;
+String report = "";
 SQL<EmpFnameCount> sql = SQL.query(EmpFnameCount.class, getConn()).whereValues(100);
 while (null != (row = sql.query())) {
-	row.action();
+	report += row.firstName + ": " + row.tally + "\n");
 }
 ```
 
