@@ -13,7 +13,8 @@ RowJO can also provide the basic create, read, update and delete operations for 
 
 ## RowJO vs Hibernate
 
-RowJOs provide the commonly used subset of Hibernate operations, and designed for ad hoc queries.  RowJOs are not meant to model object relationships.
+RowJOs provide the commonly used subset of Hibernate operations, and are designed for ad hoc queries.  
+RowJOs are not meant to model object relationships.
 
 Hibernate uses annotations to map table columns to class fields.  RowJO assumes field names follow a conventional mapping to column names (e.g. FIRST_NAME -> firstName).  
 
@@ -63,7 +64,9 @@ SQL.query(EmpFnameCount.class, getConn()).whereValues(100).run();
 Queried rows can also be processed as a Java Stream using a Lambda expression.
 ```java
 // Run the query and pass each row to a lambda.
-SQL.query(EmpFnameCount.class, getConn()).whereValues(100).forEach((EmpFnameCount r) -> str += " " + r.count);
+String report = "";
+SQL.query(EmpFnameCount.class, getConn()).whereValues(100)
+	.forEach((EmpFnameCount row) -> report += row.firstName + ": " + row.tally + "\n");
 ```
 In the absence of an `action`, the library simplifies the imperative programming style by handling iteration through the `ResultSet`.
 
@@ -72,7 +75,7 @@ In the absence of an `action`, the library simplifies the imperative programming
 EmpFnameCount row = null;
 SQL<EmpFnameCount> sql = SQL.query(EmpFnameCount.class, getConn()).whereValues(100);
 while (null != (row = sql.query())) {
-	System.out.println("firstName = " + row.firstName);
+	row.action();
 }
 ```
 
@@ -98,11 +101,12 @@ public class EmployeeRow extends Row<EmployeeRow> {
 EmployeeRow empRow = new EmployeeRow();
 empRow.firstName = "Robert";
 empRow.lastName = "Smith";
+empRow.mgrId = 987;
 empRow.save(getConn());
 ```
 Straightforward field assignment is more succinct than using a setter method, but for projects requiring getters & setters I recommend [Lombok](https://projectlombok.org/).  For RowJO classes with few fields, the `init` method is even more concise.
 ```java
-new EmployeeRow().init("Robert", "Smith").save(getConn());
+new EmployeeRow().init("Robert", "Smith", 987).save(getConn());
 ```
 The `Row` class provides look-up by primary key and by where-clause.
 ```java
@@ -120,6 +124,8 @@ empRow.save(getConn());
 Any deleted row can be re-saved.
 ```java
 empRow.delete(getConn());
+...
+empRow.save(getConn());
 ```
 Bulk inserts are supported.
 ```java
